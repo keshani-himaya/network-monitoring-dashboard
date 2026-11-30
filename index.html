@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetPulse | Network Monitoring</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i data-lucide="activity"></i></div>
+      <h2>NetPulse</h2>
+    </div>
+
+    <p class="menu-title">MENU</p>
+    <nav>
+      <a href="#overview" class="active"><i data-lucide="layout-dashboard"></i> Overview</a>
+      <a href="#devices"><i data-lucide="monitor"></i> Devices</a>
+      <a href="#traffic"><i data-lucide="chart-line"></i> Network Traffic</a>
+      <a href="#security"><i data-lucide="shield-check"></i> Security</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <i data-lucide="wifi"></i>
+      <span>Network System</span>
+      <span class="online-dot"></span>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Network Overview</h1>
+        <p>Monitor your network performance</p>
+      </div>
+      <div class="top-date" id="currentDate"></div>
+    </header>
+
+    <!-- Dashboard Cards -->
+    <section class="stats-grid" id="overview">
+
+      <div class="stat-card">
+        <div class="stat-heading">Total Devices <i data-lucide="monitor"></i></div>
+        <h2>24</h2>
+        <p>Registered devices</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-heading">Online Devices <i data-lucide="wifi"></i></div>
+        <h2>21</h2>
+        <p class="success-text">● Systems online</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-heading">Offline Devices <i data-lucide="wifi-off"></i></div>
+        <h2>3</h2>
+        <p class="danger-text">● Needs attention</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-heading">Network Latency <i data-lucide="gauge"></i></div>
+        <h2 id="latency">24 ms</h2>
+        <p>Average response time</p>
+      </div>
+
+    </section>
+
+    <!-- Network Traffic -->
+    <section class="panel traffic-panel" id="traffic">
+      <div class="section-heading">
+        <div>
+          <h2>Network Traffic</h2>
+          <p>Upload and download activity</p>
+        </div>
+        <span class="live-label">● LIVE SIMULATION</span>
+      </div>
+      <div class="chart-container">
+        <canvas id="trafficChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Devices -->
+    <section class="panel" id="devices">
+      <div class="section-heading">
+        <div>
+          <h2>Connected Devices</h2>
+          <p>Device monitoring overview</p>
+        </div>
+        <span class="device-count">5 Devices</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Device Name</th>
+              <th>IP Address</th>
+              <th>Device Type</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Main Router</td>
+              <td>192.168.1.1</td>
+              <td>Router</td>
+              <td><span class="status online">Online</span></td>
+            </tr>
+            <tr>
+              <td>Core Switch</td>
+              <td>192.168.1.2</td>
+              <td>Switch</td>
+              <td><span class="status online">Online</span></td>
+            </tr>
+            <tr>
+              <td>Web Server</td>
+              <td>192.168.1.10</td>
+              <td>Server</td>
+              <td><span class="status online">Online</span></td>
+            </tr>
+            <tr>
+              <td>Office PC 01</td>
+              <td>192.168.1.20</td>
+              <td>Computer</td>
+              <td><span class="status offline">Offline</span></td>
+            </tr>
+            <tr>
+              <td>Office PC 02</td>
+              <td>192.168.1.21</td>
+              <td>Computer</td>
+              <td><span class="status online">Online</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section class="security-grid" id="security">
+      <div class="panel security-card">
+        <i data-lucide="shield-check"></i>
+        <h3>Firewall</h3>
+        <p class="success-text">● Protected</p>
+      </div>
+
+      <div class="panel security-card">
+        <i data-lucide="scan-eye"></i>
+        <h3>Threat Detection</h3>
+        <p class="success-text">● No threats detected</p>
+      </div>
+
+      <div class="panel security-card">
+        <i data-lucide="server"></i>
+        <h3>System Status</h3>
+        <p class="success-text">● Operational</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 NetPulse | Network Monitoring Dashboard</p>
+      <p>Developed by <strong>Keshani Himaya</strong></p>
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
